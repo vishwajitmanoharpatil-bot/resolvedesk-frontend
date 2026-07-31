@@ -71,8 +71,8 @@ export const DashboardPage: React.FC = () => {
               <Ticket className="w-4 h-4 text-slate-400" />
             </div>
             <p className="text-2xl font-bold text-slate-900">{stats.total}</p>
-            <p className="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
-              <TrendingUp className="w-3 h-3" /> +12% this week
+            <p className="text-[11px] text-slate-500 font-medium">
+              No data yet
             </p>
           </CardContent>
         </Card>
@@ -109,7 +109,7 @@ export const DashboardPage: React.FC = () => {
               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
             </div>
             <p className="text-2xl font-bold text-slate-900">{stats.resolved}</p>
-            <p className="text-[11px] text-emerald-600 font-medium">98.4% CSAT Rating</p>
+            <p className="text-[11px] text-slate-500 font-medium">No data yet</p>
           </CardContent>
         </Card>
 
@@ -138,48 +138,12 @@ export const DashboardPage: React.FC = () => {
                 <BarChart2 className="w-4 h-4 text-[#2563EB]" />
                 <span>Ticket Resolution Analytics</span>
               </CardTitle>
-              <span className="text-xs font-medium text-slate-500">Past 7 Days</span>
+              <span className="text-xs font-medium text-slate-500">Activity</span>
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
-            {/* Visual Bar Chart Representation */}
-            <div className="h-48 flex items-end justify-between gap-2 sm:gap-4 pt-6 px-2 border-b border-slate-100">
-              {[
-                { day: 'Mon', total: 18, ai: 16 },
-                { day: 'Tue', total: 24, ai: 22 },
-                { day: 'Wed', total: 32, ai: 30 },
-                { day: 'Thu', total: 28, ai: 26 },
-                { day: 'Fri', total: 35, ai: 34 },
-                { day: 'Sat', total: 14, ai: 13 },
-                { day: 'Sun', total: 19, ai: 18 },
-              ].map((item, idx) => (
-                <div key={idx} className="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
-                  <div className="w-full max-w-[28px] bg-slate-100 rounded-t-md flex flex-col justify-end overflow-hidden h-full relative">
-                    <div
-                      style={{ height: `${(item.total / 40) * 100}%` }}
-                      className="w-full bg-[#2563EB]/20 rounded-t-md relative transition-all group-hover:bg-[#2563EB]/30"
-                    >
-                      <div
-                        style={{ height: `${(item.ai / item.total) * 100}%` }}
-                        className="w-full bg-purple-600 absolute bottom-0 rounded-t-xs transition-all group-hover:bg-purple-700"
-                      />
-                    </div>
-                  </div>
-                  <span className="text-[11px] font-medium text-slate-500">{item.day}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Legend */}
-            <div className="flex items-center justify-center gap-6 text-xs text-slate-600">
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-xs bg-[#2563EB]/30 border border-[#2563EB]" />
-                <span>Total Ticket Volume</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-xs bg-purple-600" />
-                <span>AI Auto-Drafted</span>
-              </div>
+            <div className="h-48 flex items-center justify-center border-b border-slate-100 text-sm text-slate-500">
+              No ticket history yet.
             </div>
           </CardContent>
         </Card>
@@ -196,21 +160,19 @@ export const DashboardPage: React.FC = () => {
             <div className="p-3.5 bg-white border border-purple-100 rounded-xl space-y-2 shadow-2xs">
               <div className="flex justify-between text-xs">
                 <span className="text-slate-600">Auto-Draft Precision</span>
-                <span className="font-bold text-purple-700">98.4%</span>
+                <span className="font-bold text-purple-700">—</span>
               </div>
-              <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                <div className="bg-purple-600 h-full w-[98.4%]" />
-              </div>
+              <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden" />
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div className="p-3 bg-white border border-slate-200 rounded-xl space-y-1">
                 <span className="text-slate-500 font-medium text-[11px]">Draft Speed</span>
-                <p className="text-lg font-bold text-slate-900">0.8 sec</p>
+                <p className="text-lg font-bold text-slate-900">—</p>
               </div>
               <div className="p-3 bg-white border border-slate-200 rounded-xl space-y-1">
                 <span className="text-slate-500 font-medium text-[11px]">Time Saved</span>
-                <p className="text-lg font-bold text-emerald-600">42 hrs/wk</p>
+                <p className="text-lg font-bold text-emerald-600">—</p>
               </div>
             </div>
 

@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { Ticket, TicketFilterState, TicketStatus, TicketPriority, Comment, TicketCategory, AiDraftResponse } from '../types';
-import { initialTickets, generateAiTicketDraft } from '../services/api';
+import { generateAiTicketDraft } from '../services/api';
 import { useToast } from './ToastContext';
 
 interface TicketContextType {
@@ -52,7 +52,7 @@ export const TicketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         console.error('Failed to parse saved tickets:', e);
       }
     }
-    return initialTickets;
+    return [];
   });
 
   const [filter, setFilter] = useState<TicketFilterState>(DEFAULT_FILTER);
@@ -72,7 +72,11 @@ export const TicketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const createTicket = async (
     ticketData: Omit<Ticket, 'id' | 'ticketNumber' | 'createdAt' | 'updatedAt' | 'comments' | 'attachments' | 'slaHoursRemaining'>
   ): Promise<Ticket> => {
-    const nextNumber = 1049 + (tickets.length - initialTickets.length);
+    const highestTicketNumber = tickets.reduce((max, ticket) => {
+      const match = ticket.ticketNumber.match(/(\d+)$/);
+      return match ? Math.max(max, Number(match[1])) : max;
+    }, 1048);
+    const nextNumber = highestTicketNumber + 1;
     const newId = `tk-${nextNumber}`;
     const newTicketNumber = `RD-${nextNumber}`;
     const now = new Date().toISOString();
@@ -345,8 +349,8 @@ export const TicketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       resolved,
       closed,
       slaBreached,
-      avgResolutionTime: '1.4 hrs',
-      csatScore: '98.4%',
+      avgResolutionTime: '—',
+      csatScore: '—',
       aiDraftCount,
     };
   }, [tickets]);

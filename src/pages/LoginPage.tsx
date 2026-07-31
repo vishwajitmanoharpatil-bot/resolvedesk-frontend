@@ -4,15 +4,15 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Button } from '../components/common/Button';
 import { Input } from '../components/common/Input';
-import { Sparkles, Mail, Lock, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
+import { Sparkles, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
   const { login } = useAuth();
   const { addToast } = useToast();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState('alex.rivers@resolvedesk.ai');
-  const [password, setPassword] = useState('••••••••••••');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
@@ -49,18 +49,6 @@ export const LoginPage: React.FC = () => {
   }
 };
 
-  const fillDemoAgent = () => {
-    setEmail('alex.rivers@resolvedesk.ai');
-    setPassword('demoagent123');
-    setError('');
-  };
-
-  const fillDemoAdmin = () => {
-    setEmail('sarah.jenkins@resolvedesk.ai');
-    setPassword('demoadmin123');
-    setError('');
-  };
-
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center space-y-3">
@@ -78,33 +66,6 @@ export const LoginPage: React.FC = () => {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
         <div className="bg-white border border-[#E5E7EB] py-8 px-6 shadow-md rounded-2xl space-y-6">
-          {/* Quick Fill Credentials Banner */}
-          <div className="bg-blue-50/70 border border-blue-200/80 rounded-xl p-3.5 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-semibold text-blue-900">
-              <CheckCircle2 className="w-4 h-4 text-[#2563EB]" />
-              <span>Quick Demo Access</span>
-            </div>
-            <p className="text-[11px] text-blue-700 leading-snug">
-              Click below to pre-fill test agent credentials:
-            </p>
-            <div className="flex gap-2 pt-1">
-              <button
-                type="button"
-                onClick={fillDemoAgent}
-                className="flex-1 py-1 px-2.5 text-[11px] font-medium bg-white text-blue-800 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors cursor-pointer"
-              >
-                Senior Agent
-              </button>
-              <button
-                type="button"
-                onClick={fillDemoAdmin}
-                className="flex-1 py-1 px-2.5 text-[11px] font-medium bg-white text-blue-800 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors cursor-pointer"
-              >
-                Support Lead
-              </button>
-            </div>
-          </div>
-
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
               <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg font-medium">

@@ -128,14 +128,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen = false, onCloseM
             <div className="space-y-1 text-[11px] text-slate-400">
               <div className="flex justify-between">
                 <span>Auto-Draft Rate</span>
-                <span className="font-bold text-white">96.4%</span>
+                <span className="font-bold text-white">—</span>
               </div>
-              <div className="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
-                <div className="bg-gradient-to-r from-purple-500 to-[#2563EB] h-full w-[96.4%]" />
-              </div>
+              <div className="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden" />
               <div className="flex justify-between pt-1">
                 <span>Avg SLA Saved</span>
-                <span className="font-semibold text-emerald-400">42 hrs / wk</span>
+                <span className="font-semibold text-emerald-400">—</span>
               </div>
             </div>
           </div>

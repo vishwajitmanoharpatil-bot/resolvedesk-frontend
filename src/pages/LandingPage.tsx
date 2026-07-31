@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 
 export const LandingPage: React.FC = () => {
-  const [demoPrompt, setDemoPrompt] = useState('My Stripe invoice is missing the VAT exemption ID DE39201948.');
+  const [demoPrompt, setDemoPrompt] = useState('');
   const [demoTone, setDemoTone] = useState('Professional');
   const [demoResult, setDemoResult] = useState('');
   const [isDemoGenerating, setIsDemoGenerating] = useState(false);
@@ -28,9 +28,7 @@ export const LandingPage: React.FC = () => {
   const handleTestDemo = () => {
     setIsDemoGenerating(true);
     setTimeout(() => {
-      setDemoResult(
-        `Hi Klaus,\n\nThank you for reaching out! I have reviewed your billing details and updated invoice #INV-2026-88902 with your EU VAT ID DE39201948.\n\nA revised tax-exempt invoice has been dispatched to accounts-payable@fintech-labs.de. Let us know if you need any further assistance!\n\nBest regards,\nResolveDesk AI Team`
-      );
+      setDemoResult('No sample ticket data available yet.');
       setIsDemoGenerating(false);
     }, 700);
   };
@@ -76,19 +74,19 @@ export const LandingPage: React.FC = () => {
           {/* Social Proof metrics */}
           <div className="pt-8 border-t border-slate-200/80 max-w-3xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
             <div>
-              <p className="text-2xl font-bold text-slate-900">1.4 hrs</p>
+              <p className="text-2xl font-bold text-slate-900">—</p>
               <p className="text-xs text-slate-500 font-medium">Avg SLA Resolution</p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-slate-900">98.4%</p>
+              <p className="text-2xl font-bold text-slate-900">—</p>
               <p className="text-xs text-slate-500 font-medium">Agent CSAT Score</p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-slate-900">42 hrs</p>
+              <p className="text-2xl font-bold text-slate-900">—</p>
               <p className="text-xs text-slate-500 font-medium">Saved per Agent/Wk</p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-slate-900">0.8s</p>
+              <p className="text-2xl font-bold text-slate-900">—</p>
               <p className="text-xs text-slate-500 font-medium">AI Draft Latency</p>
             </div>
           </div>
@@ -149,7 +147,7 @@ export const LandingPage: React.FC = () => {
               <div className="bg-white border border-slate-200 rounded-xl p-3.5 text-xs text-slate-800 leading-relaxed font-sans whitespace-pre-line min-h-[120px] shadow-2xs">
                 {demoResult || (
                   <span className="text-slate-400 italic">
-                    Click "Generate AI Draft" above to test instant draft generation...
+                    No sample ticket data available yet.
                   </span>
                 )}
               </div>
