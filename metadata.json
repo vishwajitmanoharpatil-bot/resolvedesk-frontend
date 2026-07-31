@@ -1,0 +1,6 @@
+{
+  "name": "ResolveDesk AI",
+  "description": "AI-Powered Support Ticket Management Platform for modern support teams and startups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
